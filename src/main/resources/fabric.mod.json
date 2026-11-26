@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "controller_mapper",
+	"version": "${version}",
+	"name": "Controller Mapper",
+	"description": "Maps a controller to the keyboard and mouse inside Minecraft: any button, stick or trigger to any key, mouse button, mouse movement, wheel or key mapping, with hold, toggle and tap modes, deadzones and curves.",
+	"authors": ["sand-jp"],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/controller-mapper",
+		"sources": "https://github.com/sand-jp/controller-mapper",
+		"issues": "https://github.com/sand-jp/controller-mapper/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/controller_mapper/icon.png",
+	"environment": "client",
+	"mixins": ["controller_mapper.mixins.json"],
+	"entrypoints": {
+		"client": ["sand.controllermapper.ControllerMapper"],
+		"modmenu": ["sand.controllermapper.client.MapperModMenu"],
+		"controlify": ["sand.controllermapper.compat.ControlifyCompat"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${games}",
+		"java": ">=25"
+	}
+}

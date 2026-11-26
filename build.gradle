@@ -1,0 +1,78 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+loom {
+	mods {
+		"controller_mapper" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+
+// 26.3 reads input through SDL, the games before through GLFW: what differs is in a folder for each, and each game gets a jar of its own
+def game = project.minecraft_version
+def sdlGame = !game.startsWith('26.1') && !game.startsWith('26.2')
+sourceSets.main.java.srcDir(sdlGame ? 'src/main/sdl/java' : 'src/main/glfw/java')
+// The screens changed in 26.2
+sourceSets.main.java.srcDir(game.startsWith('26.1') ? 'src/main/mc26_1/java' : 'src/main/mc26_2/java')
+def gameLine = game.startsWith('26.1') ? '26.1' : game.startsWith('26.2') ? '26.2' : '26.3'
+if (!sdlGame) {
+	version = "${project.version}+${gameLine}"
+}
+
+repositories {
+	maven {
+		name = 'TerraformersMC'
+		url = 'https://maven.terraformersmc.com/releases'
+	}
+	maven {
+		name = 'Xander'
+		url = 'https://maven.isxander.dev/releases'
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	compileOnly('com.terraformersmc:modmenu:21.0.0') {
+		transitive = false
+	}
+	// Optional: Controlify keeps off the mapping screen while it waits for a push. Only its API is called, nothing of it is shipped
+	compileOnly("dev.isxander:controlify:${project.controlify_version}+mc${gameLine}") {
+		transitive = false
+		// Its Gradle metadata has a variant for each loader
+		attributes {
+			attribute(Attribute.of('io.github.mcgradleconventions.loader', String), 'fabric')
+		}
+	}
+}
+
+
+processResources {
+	def version = project.version
+	def games = gameLine == '26.1' ? '>=26.1 <26.2' : gameLine == '26.2' ? '>=26.2 <26.3' : '>=26.3 <26.4'
+	inputs.property "version", version
+	inputs.property "games", games
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version, "games": games
+	}
+}
+
+jar {
+	def name = project.name
+	from("LICENSE") {
+		rename { "${it}_${name}" }
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}

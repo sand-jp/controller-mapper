@@ -1,0 +1,13 @@
+package sand.controllermapper.mixin;
+
+import net.minecraft.client.KeyboardHandler;
+import net.minecraft.client.input.KeyEvent;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Invoker;
+
+/** Where the game's own keys go in: private before 26.3. */
+@Mixin(KeyboardHandler.class)
+public interface KeyboardHandlerInvoker {
+	@Invoker("keyPress")
+	void controllerMapper$keyPress(long window, int action, KeyEvent event);
+}

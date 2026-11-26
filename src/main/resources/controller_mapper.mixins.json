@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "sand.controllermapper.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ControlsScreenMixin",
+		"InputConstantsMixin",
+		"KeyboardHandlerInvoker",
+		"KeyboardHandlerMixin",
+		"KeyMappingAccessor",
+		"MinecraftMixin",
+		"MouseHandlerInvoker",
+		"MouseHandlerMixin",
+		"MouseMoveInvoker"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
